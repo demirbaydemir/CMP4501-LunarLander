@@ -1,0 +1,396 @@
+# One entry per experiment, written for the website (experiment cards + leaderboard).
+# Numbers are NOT stored here: they come from results/<results>/summary.json, so the page
+# always shows what the code produced. Details and per-seed numbers: EXPERIMENTS.md.
+#
+# Fields:
+#   id        short id used in EXPERIMENTS.md
+#   title     card title
+#   family    baseline | q_learning | dqn (later)
+#   results   folder under results/ (the 10-seed run where it exists)
+#   seeds     number of seeds in that folder
+#   parent    experiment this one changes (id), null for references / starting points
+#   changed   what was changed, in plain words
+#   why       why we tried it
+#   outcome   what happened, in plain words
+#   verdict   better | worse | no effect | mixed | reference
+#   finding   which finding in FINDINGS.md it supports
+
+experiments:
+
+  - id: R
+    title: "Random agent"
+    family: baseline
+    results: random_10s
+    seeds: 10
+    parent: null
+    changed: "Picks one of the four actions uniformly at random. No learning."
+    why: "The lower reference point the assignment asks for."
+    outcome: "Crashes in nearly 9 out of 10 episodes."
+    verdict: reference
+    finding: null
+
+  - id: H
+    title: "Hand-written controller"
+    family: baseline
+    results: heuristic_10s
+    seeds: 10
+    parent: null
+    changed: "The PID-style controller that ships with Gymnasium. No learning; the rules use the exact continuous state."
+    why: "An upper reference: shows how well the task can be done by someone who knows the physics."
+    outcome: "Lands on the pad in 85% of episodes."
+    verdict: reference
+    finding: F8
+
+  - id: Q0
+    title: "Baseline: Q-learning with uniform bins"
+    family: q_learning
+    results: q_baseline_10s
+    seeds: 10
+    parent: null
+    changed: "Tabular Q-learning. Each of the six continuous state variables is cut into equal-width bins (6, 6, 6, 6, 8, 6), plus the two leg contacts: 248,832 states."
+    why: "The obvious first design, and the starting point every later change is measured against."
+    outcome: "Clearly better than random, but crashes in about 4 of 10 episodes. Learning stops improving around episode 9,000, and only 7% of the states are ever visited."
+    verdict: reference
+    finding: F1
+
+  - id: A1
+    title: "Bins aligned with the landing pad"
+    family: q_learning
+    results: abl_pad_bins
+    seeds: 5
+    parent: Q0
+    changed: "Moved the horizontal-position bin edges so that two bins cover exactly the pad (edges at ±0.2 instead of ±0.33). Same number of bins."
+    why: "A quarter of the landings missed the pad. With the old edges, being above the pad and being just next to it fell into the same bin, so the agent could not tell them apart."
+    outcome: "Fewer landings next to the pad, but they turned into crashes instead of pad landings. The agent now tried to reach the pad but could not control its tilt on the way."
+    verdict: no effect
+    finding: F3
+
+  - id: A2
+    title: "Explore for longer"
+    family: q_learning
+    results: abl_slow_eps
+    seeds: 5
+    parent: Q0
+    changed: "Slower decay of the random-action probability ε: it reaches its minimum (5%) at episode ~15,000 instead of ~6,000."
+    why: "The baseline stopped improving right after ε reached its minimum, which suggested it stopped exploring too early."
+    outcome: "Better during training, but the final greedy policy was not better and varied much more between seeds."
+    verdict: no effect
+    finding: F6
+
+  - id: D1
+    title: "Diagnostic: is the greedy policy worse than the exploring one?"
+    family: q_learning
+    results: null
+    seeds: 5
+    parent: Q0
+    changed: "No training. Re-tested the trained baseline agents with 0%, 5% and 10% random actions on the same start states."
+    why: "The agents scored much higher during training than in the final greedy test, which is unusual."
+    outcome: "A little randomness helps (+10 return, fewer hovering timeouts): with coarse states the deterministic policy can get stuck repeating one action. Part of the gap remained unexplained."
+    verdict: mixed
+    finding: F7
+
+  - id: CA
+    title: "Analysis: why does the lander crash?"
+    family: q_learning
+    results: null
+    seeds: 1
+    parent: Q0
+    changed: "No training. Recorded the lander's state at the moment it first touches the ground, for crashes and for safe landings."
+    why: "Crashes were the most common failure (45%), and we wanted to target their cause instead of guessing."
+    outcome: "Crashes touch down too fast (vertical speed ≈ -0.68 vs -0.2) and tilted (≈ 23° vs 7°). The baseline bins could not see either difference."
+    verdict: reference
+    finding: F2
+
+  - id: A3
+    title: "Finer bins near the ground"
+    family: q_learning
+    results: abl_ground_bins
+    seeds: 5
+    parent: Q0
+    changed: "Moved the height and vertical-speed bin edges closer together near the ground and around a safe touchdown speed. Same number of bins."
+    why: "The whole final approach (height below 0.17) was a single bin, and one speed bin contained both safe and unsafe touchdown speeds."
+    outcome: "Higher return and more consistent across seeds, but crashes did not go down. The gain came from better landings, not fewer crashes."
+    verdict: better
+    finding: F1
+
+  - id: A4
+    title: "Finer angle bins around upright"
+    family: q_learning
+    results: abl_angle_bins
+    seeds: 5
+    parent: Q0
+    changed: "Moved the angle and angular-velocity bin edges closer to upright (6° instead of 14° per bin near zero). Same number of bins."
+    why: "The crash analysis showed crashes land tilted, but with 14° bins the agent could not tell upright from clearly tilted."
+    outcome: "The breakthrough: crashes fell from 45% to 14%, pad landings doubled and the return tripled. Side effect: the agent sometimes hovers instead of landing."
+    verdict: better
+    finding: F2
+
+  - id: A5
+    title: "Small penalty for every step"
+    family: q_learning
+    results: abl_step_penalty
+    seeds: 5
+    parent: Q0
+    changed: "During training only, subtracted 0.05 from the reward at every step."
+    why: "About 11% of episodes ended by hovering until the time limit. A cost for every step should make hovering less attractive."
+    outcome: "No change at all. The penalty was too small next to the cost the main engine already has (0.3 per step)."
+    verdict: no effect
+    finding: F5
+
+  - id: A6a
+    title: "Look further ahead (γ = 0.999)"
+    family: q_learning
+    results: abl_gamma_0999
+    seeds: 5
+    parent: Q0
+    changed: "Discount factor γ from 0.99 to 0.999."
+    why: "An episode lasts ~400 steps, but with γ = 0.99 the agent effectively looks only ~100 steps ahead, so the landing bonus at the end counts very little."
+    outcome: "Slightly fewer crashes, but more flights out of the screen; overall within noise."
+    verdict: no effect
+    finding: F6
+
+  - id: A6b
+    title: "Look less far ahead (γ = 0.95)"
+    family: q_learning
+    results: abl_gamma_095
+    seeds: 5
+    parent: Q0
+    changed: "Discount factor γ from 0.99 to 0.95."
+    why: "A sanity check. With a horizon of ~20 steps the agent should barely see the landing bonus."
+    outcome: "Clearly worse, as expected."
+    verdict: worse
+    finding: F6
+
+  - id: A6c
+    title: "Constant learning rate"
+    family: q_learning
+    results: abl_alpha_const
+    seeds: 5
+    parent: Q0
+    changed: "Learning rate fixed at 0.1 instead of decreasing with the number of visits (the schedule from the lecture, RL I slide 48)."
+    why: "To test whether the decreasing learning rate from the lecture actually matters here."
+    outcome: "Much worse (training return 25 vs 59). The decreasing learning rate matters."
+    verdict: worse
+    finding: F6
+
+  - id: A7
+    title: "Angle bins + near-ground bins together"
+    family: q_learning
+    results: abl_angle_ground_bins
+    seeds: 5
+    parent: A4
+    changed: "Combined the angle bins of A4 with the height and vertical-speed bins of A3."
+    why: "The two changes act on different variables and helped in different ways (fewer crashes vs. better landings), so they might add up."
+    outcome: "They did add up. Return 120 instead of 87, success almost doubled, results much more consistent across seeds, and learning twice as fast as the baseline."
+    verdict: better
+    finding: F3
+
+  - id: A8
+    title: "+ Bins aligned with the pad (final bins)"
+    family: q_learning
+    results: q_final_10s
+    seeds: 10
+    parent: A7
+    changed: "Added the pad-aligned position bins of A1 on top of A7."
+    why: "Landing next to the pad was now the most common failure. The same change had failed in A1, but only because the agent could not control its tilt then."
+    outcome: "Now it worked: more pad landings and fewer misses. The same change that failed on the baseline helped once tilt was under control."
+    verdict: better
+    finding: F3
+
+  - id: A9
+    title: "Don't descend far from the pad (final method)"
+    family: q_learning
+    results: q_shaped_10s
+    seeds: 10
+    parent: A8
+    changed: "During training only, an extra reward term that punishes being low while far from the pad sideways and rewards getting over the pad before descending (potential-based shaping, Φ = -100·|x|·(1 - y))."
+    why: "Watching the agent land, we saw that once it was low and far from the pad it almost never recovered."
+    outcome: "Pad landings 29% → 48%, crashes 15% → 6%, return 121 → 148 (10 seeds, statistically significant). Surprise: it mostly turned near-misses and crashes close to the pad into pad landings, rather than rescuing landers that were already far away."
+    verdict: better
+    finding: F5
+
+  - id: A10
+    title: "Finer horizontal-speed bins"
+    family: q_learning
+    results: abl_vx_bins
+    seeds: 5
+    parent: A9
+    changed: "Moved the horizontal-speed bin edges closer to zero (±0.2 and ±0.5 instead of ±0.5 and ±1.0). Same number of bins."
+    why: "In the videos the lander drifted a lot sideways, and horizontal speed was the only variable whose bins we had never changed."
+    outcome: "Worse in every seed. The agent now visited more distinct states, saw each one less often and learned more slowly, and fast sideways speeds all fell into one bin."
+    verdict: worse
+    finding: F4
+
+  # ---------------------------------------------------------------------------------------
+  # Method 2: DQN (5 seeds each, 200,000 environment steps per seed)
+  # ---------------------------------------------------------------------------------------
+
+  - id: DQN-0
+    title: "Baseline: Deep Q-Network"
+    family: dqn
+    results: dqn_10s
+    seeds: 10
+    parent: null
+    changed: "Q-learning with a neural network instead of a table: the network takes the exact 8-number state (no bins) and outputs one value per action (two hidden layers of 256). Uses experience replay and a target network. Hyperparameters from the tuned LunarLander settings in RL Baselines3 Zoo."
+    why: "Every tabular experiment pointed at the same limit: the coarse, hand-made bins. A network sees the exact state and generalizes between similar states, so it needs no bins at all."
+    outcome: "Average return above the 200 'solved' level, 67% pad landings and almost no landings next to the pad (2% vs 28% for the best tabular agent), using about 18 times fewer environment steps to learn. Weak spots: more crashes than the best tabular agent (18% vs 6%), and the score swings a lot depending on when training stops."
+    verdict: better
+    finding: F9
+
+  - id: DQN-D1
+    title: "No target network"
+    family: dqn
+    results: dqn_no_target
+    seeds: 5
+    parent: DQN-0
+    changed: "The learning target is computed with the network that is being trained, instead of with a frozen copy that is refreshed every 250 steps."
+    why: "The target network is one of the two ideas that made DQN work (Mnih et al., 2015). Without it the target moves with every update, like aiming at a dartboard that you push every time you throw."
+    outcome: "Split result: 2 seeds became the best DQN agents of the study (return 280, 97% pad landings), 3 seeds collapsed completely (every episode a straight dive into the ground) after having reached returns of 190-266 earlier in training. Learning can work, but it is unstable."
+    verdict: worse
+    finding: F10
+
+  - id: DQN-D2
+    title: "No experience replay"
+    family: dqn
+    results: dqn_no_replay
+    seeds: 5
+    parent: DQN-0
+    changed: "No memory of past transitions: the network learns from each step once, right after it happens, in the order they happen (like the tabular agent, but with a network)."
+    why: "Experience replay is the other key idea of DQN: learning from random mixtures of old and new experience instead of only the last few, very similar steps."
+    outcome: "The largest drop of all: 71% crashes, and no seed ever reaches a training average of 100. The network keeps adapting to its latest situation and forgets the rest; despite seeing the exact state it ends near the tabular baseline."
+    verdict: worse
+    finding: F10
+
+  - id: DQN-D3
+    title: "Double DQN"
+    family: dqn
+    results: dqn_double
+    seeds: 5
+    parent: DQN-0
+    changed: "The target uses the trained network to choose the next action and the target network to value it, instead of letting one network do both (van Hasselt et al., 2016)."
+    why: "Taking the maximum over noisy value estimates systematically overestimates them. Splitting choice and evaluation between two networks reduces this."
+    outcome: "Crashes drop from 18% to 6% and three seeds are among the best agents of the study (up to 97% pad landings), but two seeds are weak (one hovers in 72% of episodes), so on average it is not clearly better. The touchdown analysis shows it lands more slowly overall."
+    verdict: mixed
+    finding: F11
+
+  - id: DQN-D4
+    title: "Smaller network"
+    family: dqn
+    results: dqn_small_net
+    seeds: 5
+    parent: DQN-0
+    changed: "Hidden layers of 64 instead of 256: about 4,900 weights instead of 69,000."
+    why: "How much capacity does the task need? For scale, the tabular agent stored about one million numbers."
+    outcome: "Still lands well in some seeds (two above 225) with about 200 times fewer numbers than the Q-table, but less reliably than the larger network (return 168 vs 204, more spread)."
+    verdict: worse
+    finding: F14
+
+  - id: DQN-D5
+    title: "Tabular shaping reused: don't descend far from the pad"
+    family: dqn
+    results: dqn_shaping
+    seeds: 5
+    parent: DQN-0
+    changed: "The extra training reward from the final tabular method (A9): being low while far from the pad costs reward."
+    why: "It helped the tabular agent a lot. Does a design choice that worked for one method carry over to another?"
+    outcome: "Crashes drop from 18% to 6%, but in two seeds the agent avoids crashing by hovering until the time limit (timeouts 13% to 34%). Landing next to the pad, the problem this shaping targets, is already rare for DQN, so on average it does not help. It mainly made up for what the tabular bins could not see."
+    verdict: worse
+    finding: F12
+
+  - id: DQN-CA
+    title: "Analysis: why does DQN crash?"
+    family: dqn
+    results: null
+    seeds: 5
+    parent: DQN-0
+    changed: "No training. Recorded the lander's state just before it first touches the ground, for crashes and safe landings, for the baseline and Double DQN agents."
+    why: "Watching the agent, crashes looked like good landings that arrive slightly too fast. We wanted to check this before changing anything."
+    outcome: "Confirmed. Baseline crashes touch down more than twice as fast as safe landings (vertical speed -0.56 vs -0.24), with more sideways speed and a bit more tilt, and most of them over the pad. Double DQN descends more slowly in general, which explains its fewer crashes."
+    verdict: reference
+    finding: F11
+
+  - id: DQN-D6
+    title: "Slow down before touching down"
+    family: dqn
+    results: dqn_slow_landing
+    seeds: 5
+    parent: DQN-0
+    changed: "During training only, an extra reward term that punishes being low AND fast, and rewards slowing down before touchdown (potential-based shaping, Φ = -100·speed·(1 - height)). Also tried at half the weight (DQN-D6b)."
+    why: "The touchdown analysis showed DQN crashes arrive more than twice as fast as its safe landings, mostly over the pad: the agent knows where to land but brakes too late."
+    outcome: "In 4 of 5 seeds the best DQN agents of the study: crashes from 18% to under 5%, 85-96% pad landings, no hovering, and learning about twice as fast. But one seed diverged late in training and flew off the screen, which pulls the average below the baseline. Half the weight gave about half the effect."
+    verdict: mixed
+    finding: F12
+
+  - id: DQN-D6b
+    title: "Slow down before touching down (half weight)"
+    family: dqn
+    results: dqn_slow_landing_w50
+    seeds: 5
+    parent: DQN-D6
+    changed: "Same as DQN-D6 with half the weight on the extra reward term (w = 50 instead of 100)."
+    why: "To see whether the effect grows with the strength of the shaping, and whether a weaker term avoids side effects like hovering."
+    outcome: "In between: three strong seeds, two weak ones (one crashes in 44% of episodes, one hovers in 63%). A weaker push gives a weaker and less reliable effect."
+    verdict: no effect
+    finding: F12
+
+  # DQN hyperparameter sensitivity (one change at a time on DQN-D6)
+
+  - id: DQN-H1
+    title: "Smaller learning rate (0.0001), final DQN"
+    family: dqn
+    results: dqn_final_10s
+    seeds: 10
+    parent: DQN-D6
+    changed: "Learning rate of the network optimizer lowered from 0.00063 to 0.0001 (about 6 times smaller steps)."
+    why: "Our starting hyperparameters came from published tuned settings, so we tested how sensitive the method is to them. The learning rate is the usual lever for the instability we saw (one diverged seed in DQN-D6)."
+    outcome: "The best and most reliable DQN of the study, confirmed over 10 seeds: average return 229 (baseline DQN 212), 79% success, 77% pad landings, crashes and hovering halved, no seed diverged, and 9 of 10 seeds reach a training average of 200 (baseline 3 of 10). Clearly better than the best tabular agent (229 vs 148). Chosen as the final DQN."
+    verdict: better
+    finding: F13
+
+  - id: DQN-H2
+    title: "Medium learning rate (0.0003)"
+    family: dqn
+    results: dqn6_lr_3e-4
+    seeds: 5
+    parent: DQN-D6
+    changed: "Learning rate lowered from 0.00063 to 0.0003 (about half)."
+    why: "A step between the original rate and the smallest one, to see whether the effect is gradual."
+    outcome: "In between: no full divergence, but one weak seed (48% crashes). The best single agent of the study came from here (100% pad landings), yet on average it is less reliable than the smallest rate."
+    verdict: mixed
+    finding: F13
+
+  - id: DQN-H3
+    title: "Slower target network refresh"
+    family: dqn
+    results: dqn6_target_1000
+    seeds: 5
+    parent: DQN-D6
+    changed: "The frozen target network is refreshed every 1000 steps instead of every 250."
+    why: "A steadier target is the other usual lever for stability."
+    outcome: "Worse: the agent took longer to absorb what it learned, and two seeds hovered in about half of the episodes."
+    verdict: worse
+    finding: F13
+
+  - id: DQN-H4
+    title: "Explore for longer"
+    family: dqn
+    results: dqn6_eps_60k
+    seeds: 5
+    parent: DQN-D6
+    changed: "Random-action probability decays over 60,000 steps instead of 24,000."
+    why: "More exploration might find better landings before the agent settles."
+    outcome: "Worse: fewer steps left to refine the policy within the same budget, and two weak seeds that hover or fly off. No seed reached a training average of 200."
+    verdict: worse
+    finding: F13
+
+  - id: DQN-H5
+    title: "Look much further ahead (γ = 0.999)"
+    family: dqn
+    results: dqn6_gamma_0999
+    seeds: 5
+    parent: DQN-D6
+    changed: "Discount factor raised from 0.99 to 0.999 (the agent weighs rewards about 1000 steps ahead instead of about 100)."
+    why: "A whole episode lasts a few hundred steps, so a longer horizon might value the landing bonus better."
+    outcome: "Training broke down in all five seeds: the value estimates grew about ten times larger and the agents learned to fly off the screen. The clearest failure of the study."
+    verdict: worse
+    finding: F13

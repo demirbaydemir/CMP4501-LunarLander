@@ -1,0 +1,28 @@
+{
+  "name": "dqn6_eps_60k",
+  "seed": 0,
+  "train_episodes": 879,
+  "train_steps": 200326,
+  "wall_time_s": 123.1,
+  "final": {
+    "mean_return": -58.552801196347836,
+    "std_return": 117.66732918744012,
+    "success_rate": 0.03,
+    "mean_length": 819.95,
+    "rate_landed_on_pad": 0.02,
+    "rate_landed_off_pad": 0.15,
+    "rate_crash": 0.08,
+    "rate_out_of_bounds": 0.15,
+    "rate_timeout": 0.6
+  },
+  "episodes_to_threshold": {
+    "0": 439,
+    "100": null,
+    "200": null
+  },
+  "steps_to_threshold": {
+    "0": 54390,
+    "100": null,
+    "200": null
+  }
+}

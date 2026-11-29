@@ -1,0 +1,25 @@
+{
+  "name": "abl_angle_ground_pad_bins",
+  "seed": 3,
+  "train_episodes": 20000,
+  "train_steps": 10454556,
+  "wall_time_s": 418.9,
+  "final": {
+    "mean_return": 140.43512375965526,
+    "std_return": 111.8786921317243,
+    "success_rate": 0.33,
+    "mean_length": 586.49,
+    "rate_landed_on_pad": 0.45,
+    "rate_landed_off_pad": 0.31,
+    "rate_crash": 0.13,
+    "rate_out_of_bounds": 0.01,
+    "rate_timeout": 0.1
+  },
+  "episodes_to_threshold": {
+    "0": 3538,
+    "100": 5204,
+    "200": null
+  },
+  "coverage": 0.11455922067901235,
+  "n_states": 248832
+}

@@ -1,0 +1,21 @@
+# Ablation A10: finer horizontal-speed (vx) bins around 0.
+#
+# Built on A9 (final config + low_far shaping), the current best. Change: ONLY the vx edges.
+#   vx before: -1.0 -0.5 0 0.5 1.0   -> "not drifting" and "drifting at 0.5" are the same bin
+#   vx here:   -0.5 -0.2 0 0.2 0.5   -> drift of 0.2 is visible on each side
+# Same number of bins (6), so the Q-table size is unchanged (248,832 states).
+# Motivation: watching the A9 agent, the lander drifts a lot left and right. vx is the only
+# variable whose bins were never changed.
+base: low_far_shaping.yaml
+name: abl_vx_bins
+
+agent:
+  discretizer:
+    type: edges
+    edges:
+      - [-0.6, -0.2, 0.0, 0.2, 0.6]                          # x  (as final)
+      - [0.05, 0.15, 0.30, 0.60, 1.00]                       # y  (as final)
+      - [-0.5, -0.2, 0.0, 0.2, 0.5]                          # vx (changed)
+      - [-1.0, -0.6, -0.4, -0.25, -0.1]                      # vy (as final)
+      - [-0.5, -0.25, -0.1, 0.0, 0.1, 0.25, 0.5]             # angle (as final)
+      - [-0.8, -0.3, 0.0, 0.3, 0.8]                          # angular velocity (as final)

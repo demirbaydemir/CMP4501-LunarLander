@@ -1,0 +1,12 @@
+# DQN ablation D5: the same potential-based shaping as the final Q-learning method (A9).
+# Change vs. DQN baseline: ONLY the training reward,
+#   Phi(s) = -100 * |x| * (1 - min(y, 1)),  r' = r + gamma * Phi(s') - Phi(s).
+# Question: does the shaping that helped the tabular agent also help a network that sees the
+# exact state? Metrics use the original reward.
+base: ../dqn.yaml
+name: dqn_shaping
+
+reward_shaping:
+  potential:
+    weights:
+      low_far: 100.0

@@ -1,0 +1,8 @@
+# DQN ablation D4: smaller network.
+# Change vs. DQN baseline: ONLY the hidden layers, [256, 256] -> [64, 64]
+# (about 21x fewer weights).
+base: ../dqn.yaml
+name: dqn_small_net
+
+agent:
+  hidden: [64, 64]

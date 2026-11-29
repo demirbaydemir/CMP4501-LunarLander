@@ -1,0 +1,25 @@
+{
+  "name": "abl_pad_bins",
+  "seed": 3,
+  "train_episodes": 20000,
+  "train_steps": 8328288,
+  "wall_time_s": 331.7,
+  "final": {
+    "mean_return": -16.728951176324262,
+    "std_return": 143.05738767286257,
+    "success_rate": 0.15,
+    "mean_length": 421.4,
+    "rate_landed_on_pad": 0.15,
+    "rate_landed_off_pad": 0.1,
+    "rate_crash": 0.53,
+    "rate_out_of_bounds": 0.12,
+    "rate_timeout": 0.1
+  },
+  "episodes_to_threshold": {
+    "0": 4178,
+    "100": 14140,
+    "200": null
+  },
+  "coverage": 0.06869293338477367,
+  "n_states": 248832
+}

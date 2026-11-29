@@ -1,0 +1,19 @@
+{
+  "name": "heuristic",
+  "seed": 0,
+  "train_episodes": 0,
+  "train_steps": 0,
+  "wall_time_s": 0.5,
+  "final": {
+    "mean_return": 256.5660524488332,
+    "std_return": 72.03390815423971,
+    "success_rate": 0.95,
+    "mean_length": 245.78,
+    "rate_landed_on_pad": 0.85,
+    "rate_landed_off_pad": 0.12,
+    "rate_crash": 0.01,
+    "rate_out_of_bounds": 0.02,
+    "rate_timeout": 0.0
+  },
+  "episodes_to_threshold": {}
+}

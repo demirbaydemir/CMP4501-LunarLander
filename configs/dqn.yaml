@@ -1,0 +1,44 @@
+# Deep Q-Network (DQN) on LunarLander-v3: baseline configuration.
+# The network sees the raw 8-dimensional state (no bins). Hyperparameters follow the tuned
+# DQN settings for LunarLander in RL Baselines3 Zoo (Raffin, 2020), so that our baseline is
+# a known-good starting point rather than a guess.
+# Evaluation is identical to the tabular runs: same 100 fixed start states, greedy policy,
+# original environment reward, mean ± std over seeds.
+name: dqn
+
+env:
+  id: LunarLander-v3
+  kwargs: {}
+
+reward_shaping:              # off in the baseline; metrics always use the original reward
+  step_penalty: 0.0
+  potential: null
+
+agent:
+  type: dqn
+  gamma: 0.99
+  hidden: [256, 256]         # two hidden layers, ReLU
+  lr: 0.00063                # Adam learning rate
+  batch_size: 128
+  buffer_size: 50000         # replay buffer (transitions)
+  learning_starts: 1000      # random-ish steps collected before the first update
+  train_freq: 4              # one round of updates every 4 environment steps
+  gradient_steps: 4          # gradient steps per round
+  target_network: true
+  target_update_interval: 250   # copy online -> target network every 250 steps
+  double: false              # Double DQN target (ablation)
+  max_grad_norm: 10.0
+  exploration:               # epsilon decays linearly per STEP
+    eps_start: 1.0
+    eps_end: 0.1
+    decay_steps: 24000       # 12% of the step budget
+
+training:
+  max_steps: 200000          # budget in environment steps (stops first at this or `episodes`)
+  episodes: 100000           # upper bound only
+  eval_every: 25             # greedy evaluation every 25 training episodes
+  eval_episodes: 20
+  checkpoints: [0.1, 0.5, 1.0]   # fractions of max_steps
+
+final_eval_episodes: 100
+seeds: [0, 1, 2, 3, 4]

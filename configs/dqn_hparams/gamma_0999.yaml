@@ -1,0 +1,8 @@
+# Hyperparameter sensitivity H5: discount factor 0.999 (on DQN-D6).
+# Change vs. DQN-D6: ONLY gamma, 0.99 -> 0.999 (horizon ~100 -> ~1000 steps).
+# Note: gamma also enters the shaping term (gamma * Phi(s') - Phi(s)).
+base: ../dqn_ablations/slow_landing.yaml
+name: dqn6_gamma_0999
+
+agent:
+  gamma: 0.999

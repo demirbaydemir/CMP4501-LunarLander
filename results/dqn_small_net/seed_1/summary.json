@@ -1,0 +1,28 @@
+{
+  "name": "dqn_small_net",
+  "seed": 1,
+  "train_episodes": 428,
+  "train_steps": 200565,
+  "wall_time_s": 83.6,
+  "final": {
+    "mean_return": 67.86429866649769,
+    "std_return": 92.59501226255279,
+    "success_rate": 0.1,
+    "mean_length": 422.71,
+    "rate_landed_on_pad": 0.12,
+    "rate_landed_off_pad": 0.0,
+    "rate_crash": 0.57,
+    "rate_out_of_bounds": 0.0,
+    "rate_timeout": 0.31
+  },
+  "episodes_to_threshold": {
+    "0": 229,
+    "100": 288,
+    "200": null
+  },
+  "steps_to_threshold": {
+    "0": 102986,
+    "100": 134526,
+    "200": null
+  }
+}

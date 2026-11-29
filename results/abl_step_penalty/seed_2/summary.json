@@ -1,0 +1,25 @@
+{
+  "name": "abl_step_penalty",
+  "seed": 2,
+  "train_episodes": 20000,
+  "train_steps": 8214790,
+  "wall_time_s": 332.3,
+  "final": {
+    "mean_return": 2.350134185742698,
+    "std_return": 155.54871886360704,
+    "success_rate": 0.13,
+    "mean_length": 416.81,
+    "rate_landed_on_pad": 0.13,
+    "rate_landed_off_pad": 0.2,
+    "rate_crash": 0.46,
+    "rate_out_of_bounds": 0.12,
+    "rate_timeout": 0.09
+  },
+  "episodes_to_threshold": {
+    "0": 4312,
+    "100": null,
+    "200": null
+  },
+  "coverage": 0.07017586162551441,
+  "n_states": 248832
+}

@@ -1,0 +1,28 @@
+{
+  "name": "dqn_slow_landing",
+  "seed": 3,
+  "train_episodes": 1215,
+  "train_steps": 200127,
+  "wall_time_s": 128.4,
+  "final": {
+    "mean_return": -324.26067650853923,
+    "std_return": 173.4624772449893,
+    "success_rate": 0.0,
+    "mean_length": 594.72,
+    "rate_landed_on_pad": 0.0,
+    "rate_landed_off_pad": 0.0,
+    "rate_crash": 0.07,
+    "rate_out_of_bounds": 0.74,
+    "rate_timeout": 0.19
+  },
+  "episodes_to_threshold": {
+    "0": 151,
+    "100": 192,
+    "200": null
+  },
+  "steps_to_threshold": {
+    "0": 29514,
+    "100": 48999,
+    "200": null
+  }
+}

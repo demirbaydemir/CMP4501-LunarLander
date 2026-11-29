@@ -1,0 +1,25 @@
+{
+  "name": "q_learning",
+  "seed": 2,
+  "train_episodes": 20000,
+  "train_steps": 8523515,
+  "wall_time_s": 342.4,
+  "final": {
+    "mean_return": -8.250498364620327,
+    "std_return": 170.93460147608553,
+    "success_rate": 0.13,
+    "mean_length": 439.69,
+    "rate_landed_on_pad": 0.1,
+    "rate_landed_off_pad": 0.22,
+    "rate_crash": 0.5,
+    "rate_out_of_bounds": 0.08,
+    "rate_timeout": 0.1
+  },
+  "episodes_to_threshold": {
+    "0": 3301,
+    "100": 8730,
+    "200": null
+  },
+  "coverage": 0.06853218235596707,
+  "n_states": 248832
+}

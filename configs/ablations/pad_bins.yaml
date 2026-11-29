@@ -1,0 +1,21 @@
+# Ablation A1: x bin edges aligned with the landing pad.
+#
+# Change vs. baseline: ONLY the x edges. Baseline x edges (6 uniform bins on [-1, 1]) are
+#   -0.667, -0.333, 0, 0.333, 0.667  -> the pad [-0.2, 0.2] is split across two bins that
+#   both extend past the pad edges, so "above the pad" and "just off the pad" look the same.
+# Here x edges are -0.6, -0.2, 0, 0.2, 0.6 -> two bins cover exactly the pad.
+# Still 6 x bins, so the Q-table has the same size (248,832 states) as the baseline.
+# The other five variables use the same edges the baseline's uniform bins produce.
+base: ../q_learning.yaml
+name: abl_pad_bins
+
+agent:
+  discretizer:
+    type: edges
+    edges:
+      - [-0.6, -0.2, 0.0, 0.2, 0.6]                          # x  (changed)
+      - [0.1667, 0.4333, 0.7, 0.9667, 1.2333]                # y  (same as baseline)
+      - [-1.0, -0.5, 0.0, 0.5, 1.0]                          # vx (same as baseline)
+      - [-1.1667, -0.8333, -0.5, -0.1667, 0.1667]            # vy (same as baseline)
+      - [-0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75]           # angle (same as baseline)
+      - [-1.3333, -0.6667, 0.0, 0.6667, 1.3333]              # angular velocity (same as baseline)

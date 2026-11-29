@@ -1,0 +1,108 @@
+{
+  "name": "dqn_no_replay",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "final": {
+    "mean_return": {
+      "mean": -30.730155414572227,
+      "std": 70.63137696254498,
+      "n": 5
+    },
+    "std_return": {
+      "mean": 138.4825318341978,
+      "std": 24.902204476081526,
+      "n": 5
+    },
+    "success_rate": {
+      "mean": 0.134,
+      "std": 0.0873155198117723,
+      "n": 5
+    },
+    "mean_length": {
+      "mean": 254.442,
+      "std": 178.60639914627916,
+      "n": 5
+    },
+    "rate_landed_on_pad": {
+      "mean": 0.09,
+      "std": 0.07563068160475615,
+      "n": 5
+    },
+    "rate_landed_off_pad": {
+      "mean": 0.11199999999999999,
+      "std": 0.10870142593360953,
+      "n": 5
+    },
+    "rate_crash": {
+      "mean": 0.712,
+      "std": 0.22049036260118038,
+      "n": 5
+    },
+    "rate_out_of_bounds": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "rate_timeout": {
+      "mean": 0.08600000000000001,
+      "std": 0.10071742649611337,
+      "n": 5
+    }
+  },
+  "train_episodes": 1031,
+  "train_steps": {
+    "mean": 200295.0,
+    "std": 238.46760786320644,
+    "n": 5
+  },
+  "wall_time_s": {
+    "mean": 104.66000000000001,
+    "std": 1.1038115781237332,
+    "n": 5
+  },
+  "episodes_to_threshold": {
+    "0": {
+      "mean": 564.4,
+      "std": 142.01070382193026,
+      "n": 5,
+      "reached": 5
+    },
+    "100": {
+      "mean": null,
+      "std": null,
+      "n": 0,
+      "reached": 0
+    },
+    "200": {
+      "mean": null,
+      "std": null,
+      "n": 0,
+      "reached": 0
+    }
+  },
+  "steps_to_threshold": {
+    "0": {
+      "mean": 106038.0,
+      "std": 24385.113229181447,
+      "n": 5,
+      "reached": 5
+    },
+    "100": {
+      "mean": null,
+      "std": null,
+      "n": 0,
+      "reached": 0
+    },
+    "200": {
+      "mean": null,
+      "std": null,
+      "n": 0,
+      "reached": 0
+    }
+  }
+}

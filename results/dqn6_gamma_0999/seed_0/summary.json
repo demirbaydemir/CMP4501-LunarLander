@@ -1,0 +1,28 @@
+{
+  "name": "dqn6_gamma_0999",
+  "seed": 0,
+  "train_episodes": 1277,
+  "train_steps": 200007,
+  "wall_time_s": 116.5,
+  "final": {
+    "mean_return": -1388.6866899160557,
+    "std_return": 1096.7545716482946,
+    "success_rate": 0.0,
+    "mean_length": 196.94,
+    "rate_landed_on_pad": 0.0,
+    "rate_landed_off_pad": 0.0,
+    "rate_crash": 0.0,
+    "rate_out_of_bounds": 1.0,
+    "rate_timeout": 0.0
+  },
+  "episodes_to_threshold": {
+    "0": 171,
+    "100": null,
+    "200": null
+  },
+  "steps_to_threshold": {
+    "0": 32130,
+    "100": null,
+    "200": null
+  }
+}

@@ -1,0 +1,10 @@
+# DQN ablation D6b: as D6 (slow_landing.yaml) with half the weight, w = 50.
+# Same change vs. DQN baseline (training reward only). Two weights show whether the effect
+# grows with the strength of the shaping and whether the weaker one avoids hovering.
+base: slow_landing.yaml
+name: dqn_slow_landing_w50
+
+reward_shaping:
+  potential:
+    weights:
+      low_fast: 50.0

@@ -1,0 +1,13 @@
+# Final DQN configuration = DQN-D6 (slow-touchdown shaping) + learning rate 0.0001 (H1).
+#
+# Same as the DQN baseline (configs/dqn.yaml) except:
+#   * training reward: potential-based shaping Phi(s) = -100 * ||(vx, vy)|| * (1 - min(y, 1))
+#     (DQN-D6, from the touchdown analysis; metrics still use the original reward)
+#   * learning rate 0.00063 -> 0.0001 (hyperparameter sensitivity H1: the most stable setting,
+#     no diverged seed, every seed reached a 100-episode training average of 200)
+# Everything else (network, replay, target network, epsilon, gamma, budget) is unchanged.
+base: dqn_ablations/slow_landing.yaml
+name: dqn_final
+
+agent:
+  lr: 0.0001

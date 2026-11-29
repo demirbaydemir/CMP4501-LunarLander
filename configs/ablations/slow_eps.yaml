@@ -1,0 +1,12 @@
+# Ablation A2: slower epsilon decay (longer exploration).
+#
+# Change vs. baseline: ONLY the epsilon decay rate.
+#   baseline: decay 0.9995 -> epsilon reaches its floor (0.05) at episode ~6,000
+#   here:     decay 0.9998 -> epsilon reaches its floor (0.05) at episode ~15,000
+# (0.9998^k = 0.05  ->  k = ln(0.05) / ln(0.9998) ≈ 14,977)
+base: ../q_learning.yaml
+name: abl_slow_eps
+
+agent:
+  exploration:
+    decay: 0.9998

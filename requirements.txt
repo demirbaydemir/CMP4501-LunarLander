@@ -1,0 +1,8 @@
+gymnasium[box2d]>=1.0
+numpy
+pandas
+matplotlib
+pyyaml
+imageio
+imageio-ffmpeg
+torch

@@ -1,0 +1,12 @@
+# Ablation A5: reward shaping with a per-step penalty.
+#
+# Change vs. baseline: ONLY the training reward. r' = r - 0.05 every step.
+# A full 1000-step timeout then costs an extra 50, a typical 400-step landing an extra 20.
+# Motivation: about 11% of greedy episodes time out (hovering). The penalty makes hovering
+# more expensive than landing. Risk: ending early by crashing also gets cheaper.
+# All reported metrics still use the ORIGINAL environment reward.
+base: ../q_learning.yaml
+name: abl_step_penalty
+
+reward_shaping:
+  step_penalty: 0.05

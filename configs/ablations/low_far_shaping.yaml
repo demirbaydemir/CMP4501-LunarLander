@@ -1,0 +1,19 @@
+# Ablation A9: potential-based shaping against descending far from the pad.
+#
+# Built on the FINAL configuration (configs/q_learning_final.yaml), not on the baseline.
+# Change: ONLY the training reward, with potential-based shaping (Ng et al., 1999):
+#   Phi(s) = -w * |x| * (1 - min(y, 1)),  w = 100
+#   r' = r + gamma * Phi(s') - Phi(s)     (Phi = 0 at terminal states)
+# Phi is about 0 high up, and most negative when the lander is low AND far from the pad.
+# So descending while far from the pad costs reward, and moving over the pad before
+# descending earns reward. Scale: the environment's own shaping uses 100 * distance.
+# Motivation (from watching the final agent): when the lander ends up far from the pad at
+# low altitude it rarely recovers and lands off the pad (31% of evaluation episodes).
+# All reported metrics still use the ORIGINAL environment reward.
+base: ../q_learning_final.yaml
+name: abl_low_far_shaping
+
+reward_shaping:
+  potential:
+    weights:
+      low_far: 100.0

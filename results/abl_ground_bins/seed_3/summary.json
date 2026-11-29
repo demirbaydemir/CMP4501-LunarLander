@@ -1,0 +1,25 @@
+{
+  "name": "abl_ground_bins",
+  "seed": 3,
+  "train_episodes": 20000,
+  "train_steps": 7023735,
+  "wall_time_s": 289.5,
+  "final": {
+    "mean_return": 21.250837548688818,
+    "std_return": 131.6245379231152,
+    "success_rate": 0.18,
+    "mean_length": 240.13,
+    "rate_landed_on_pad": 0.12,
+    "rate_landed_off_pad": 0.09,
+    "rate_crash": 0.72,
+    "rate_out_of_bounds": 0.02,
+    "rate_timeout": 0.05
+  },
+  "episodes_to_threshold": {
+    "0": 3575,
+    "100": 5393,
+    "200": null
+  },
+  "coverage": 0.0980420524691358,
+  "n_states": 248832
+}

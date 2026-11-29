@@ -1,0 +1,25 @@
+{
+  "name": "abl_vx_bins",
+  "seed": 0,
+  "train_episodes": 20000,
+  "train_steps": 11700377,
+  "wall_time_s": 489.7,
+  "final": {
+    "mean_return": 123.62263171802435,
+    "std_return": 115.46341181680403,
+    "success_rate": 0.31,
+    "mean_length": 685.09,
+    "rate_landed_on_pad": 0.4,
+    "rate_landed_off_pad": 0.34,
+    "rate_crash": 0.05,
+    "rate_out_of_bounds": 0.04,
+    "rate_timeout": 0.17
+  },
+  "episodes_to_threshold": {
+    "0": 4801,
+    "100": 7654,
+    "200": null
+  },
+  "coverage": 0.1596137152777778,
+  "n_states": 248832
+}

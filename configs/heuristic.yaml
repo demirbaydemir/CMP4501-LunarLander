@@ -1,0 +1,9 @@
+# Hand-written controller shipped with Gymnasium: an upper reference point, no learning.
+name: heuristic
+env:
+  id: LunarLander-v3
+  kwargs: {}
+agent:
+  type: heuristic
+final_eval_episodes: 100
+seeds: [0, 1, 2, 3, 4]

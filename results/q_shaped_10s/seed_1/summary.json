@@ -1,0 +1,25 @@
+{
+  "name": "q_shaped_10s",
+  "seed": 1,
+  "train_episodes": 20000,
+  "train_steps": 10907985,
+  "wall_time_s": 449.4,
+  "final": {
+    "mean_return": 95.80950816365404,
+    "std_return": 124.10351626873711,
+    "success_rate": 0.22,
+    "mean_length": 657.82,
+    "rate_landed_on_pad": 0.28,
+    "rate_landed_off_pad": 0.27,
+    "rate_crash": 0.09,
+    "rate_out_of_bounds": 0.13,
+    "rate_timeout": 0.23
+  },
+  "episodes_to_threshold": {
+    "0": 3999,
+    "100": 6600,
+    "200": null
+  },
+  "coverage": 0.11744470164609054,
+  "n_states": 248832
+}

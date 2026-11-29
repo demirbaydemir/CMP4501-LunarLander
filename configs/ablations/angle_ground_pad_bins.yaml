@@ -1,0 +1,18 @@
+# Ablation A8: A7 + pad-aligned x bins (A1).
+#
+# Change vs. baseline: x edges from A1 (aligned with the pad at ±0.2), y and vy edges from A3,
+# angle and angular-velocity edges from A4. vx unchanged.
+# Same number of bins per variable, so the Q-table has the same size (248,832 states).
+base: ../q_learning.yaml
+name: abl_angle_ground_pad_bins
+
+agent:
+  discretizer:
+    type: edges
+    edges:
+      - [-0.6, -0.2, 0.0, 0.2, 0.6]                          # x  (from A1)
+      - [0.05, 0.15, 0.30, 0.60, 1.00]                       # y  (from A3)
+      - [-1.0, -0.5, 0.0, 0.5, 1.0]                          # vx (same as baseline)
+      - [-1.0, -0.6, -0.4, -0.25, -0.1]                      # vy (from A3)
+      - [-0.5, -0.25, -0.1, 0.0, 0.1, 0.25, 0.5]             # angle (from A4)
+      - [-0.8, -0.3, 0.0, 0.3, 0.8]                          # angular velocity (from A4)

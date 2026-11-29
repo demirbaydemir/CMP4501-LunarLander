@@ -1,0 +1,13 @@
+# DQN ablation D2: no experience replay.
+# Change vs. DQN baseline: ONLY the replay buffer. Buffer of size 1 and batch of 1: the network
+# learns from each transition once, right after it happens, in the order they happen
+# (online Q-learning with a neural network). One gradient step per environment step.
+base: ../dqn.yaml
+name: dqn_no_replay
+
+agent:
+  buffer_size: 1
+  batch_size: 1
+  learning_starts: 1
+  train_freq: 1
+  gradient_steps: 1

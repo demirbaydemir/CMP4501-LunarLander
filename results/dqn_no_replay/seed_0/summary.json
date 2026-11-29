@@ -1,0 +1,28 @@
+{
+  "name": "dqn_no_replay",
+  "seed": 0,
+  "train_episodes": 1031,
+  "train_steps": 200437,
+  "wall_time_s": 104.7,
+  "final": {
+    "mean_return": 19.200879494562827,
+    "std_return": 115.05262113631859,
+    "success_rate": 0.1,
+    "mean_length": 350.83,
+    "rate_landed_on_pad": 0.01,
+    "rate_landed_off_pad": 0.29,
+    "rate_crash": 0.56,
+    "rate_out_of_bounds": 0.0,
+    "rate_timeout": 0.14
+  },
+  "episodes_to_threshold": {
+    "0": 843,
+    "100": null,
+    "200": null
+  },
+  "steps_to_threshold": {
+    "0": 148731,
+    "100": null,
+    "200": null
+  }
+}

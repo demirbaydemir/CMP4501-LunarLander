@@ -1,0 +1,28 @@
+{
+  "name": "dqn6_lr_1e-4",
+  "seed": 2,
+  "train_episodes": 385,
+  "train_steps": 200061,
+  "wall_time_s": 128.7,
+  "final": {
+    "mean_return": 257.4825132442903,
+    "std_return": 23.85500250977336,
+    "success_rate": 0.98,
+    "mean_length": 317.82,
+    "rate_landed_on_pad": 0.98,
+    "rate_landed_off_pad": 0.0,
+    "rate_crash": 0.0,
+    "rate_out_of_bounds": 0.0,
+    "rate_timeout": 0.02
+  },
+  "episodes_to_threshold": {
+    "0": 251,
+    "100": 307,
+    "200": 348
+  },
+  "steps_to_threshold": {
+    "0": 131990,
+    "100": 167598,
+    "200": 184016
+  }
+}

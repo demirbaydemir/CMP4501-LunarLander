@@ -1,0 +1,69 @@
+{
+  "name": "heuristic",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "final": {
+    "mean_return": {
+      "mean": 256.5660524488332,
+      "std": 0.0,
+      "n": 5
+    },
+    "std_return": {
+      "mean": 72.03390815423971,
+      "std": 0.0,
+      "n": 5
+    },
+    "success_rate": {
+      "mean": 0.95,
+      "std": 0.0,
+      "n": 5
+    },
+    "mean_length": {
+      "mean": 245.78000000000003,
+      "std": 2.842170943040401e-14,
+      "n": 5
+    },
+    "rate_landed_on_pad": {
+      "mean": 0.85,
+      "std": 0.0,
+      "n": 5
+    },
+    "rate_landed_off_pad": {
+      "mean": 0.12,
+      "std": 0.0,
+      "n": 5
+    },
+    "rate_crash": {
+      "mean": 0.01,
+      "std": 0.0,
+      "n": 5
+    },
+    "rate_out_of_bounds": {
+      "mean": 0.02,
+      "std": 0.0,
+      "n": 5
+    },
+    "rate_timeout": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 5
+    }
+  },
+  "train_episodes": 0,
+  "train_steps": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 5
+  },
+  "wall_time_s": {
+    "mean": 0.5,
+    "std": 0.0,
+    "n": 5
+  },
+  "episodes_to_threshold": {}
+}

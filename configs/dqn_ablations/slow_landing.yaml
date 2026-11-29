@@ -1,0 +1,21 @@
+# DQN ablation D6: shaping for a slow touchdown ("low & fast" penalty).
+#
+# Change vs. DQN baseline: ONLY the training reward, with potential-based shaping
+# (Ng et al., 1999):
+#   Phi(s) = -w * ||(vx, vy)|| * (1 - min(y, 1)),  w = 100
+#   r' = r + gamma * Phi(s') - Phi(s)     (Phi = 0 at terminal states)
+# Phi is ~0 high up whatever the speed, and most negative when the lander is low AND fast.
+# Moving fast near the ground costs reward; slowing down before touchdown earns reward.
+# Scale: the environment's own shaping already uses 100 * ||(vx, vy)|| at every height;
+# this term doubles that weight at ground level and fades out with height.
+# Motivation (touchdown analysis, EXPERIMENTS.md): baseline DQN crashes touch down with
+# vertical speed -0.56 vs -0.24 for safe landings (and |vx| 0.43 vs 0.20), mostly over the pad.
+# Risk (seen in D5 and tabular A4): the agent may avoid crashing by hovering.
+# All reported metrics still use the ORIGINAL environment reward.
+base: ../dqn.yaml
+name: dqn_slow_landing
+
+reward_shaping:
+  potential:
+    weights:
+      low_fast: 100.0

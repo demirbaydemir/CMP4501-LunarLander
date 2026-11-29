@@ -1,0 +1,25 @@
+{
+  "name": "abl_slow_eps",
+  "seed": 3,
+  "train_episodes": 20000,
+  "train_steps": 7381383,
+  "wall_time_s": 298.7,
+  "final": {
+    "mean_return": 42.34560701179616,
+    "std_return": 138.29617332712175,
+    "success_rate": 0.18,
+    "mean_length": 420.78,
+    "rate_landed_on_pad": 0.1,
+    "rate_landed_off_pad": 0.2,
+    "rate_crash": 0.51,
+    "rate_out_of_bounds": 0.04,
+    "rate_timeout": 0.15
+  },
+  "episodes_to_threshold": {
+    "0": 7767,
+    "100": 13590,
+    "200": null
+  },
+  "coverage": 0.06993473508230452,
+  "n_states": 248832
+}

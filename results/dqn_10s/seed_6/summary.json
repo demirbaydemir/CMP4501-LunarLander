@@ -1,0 +1,28 @@
+{
+  "name": "dqn_10s",
+  "seed": 6,
+  "train_episodes": 501,
+  "train_steps": 200862,
+  "wall_time_s": 169.7,
+  "final": {
+    "mean_return": 249.37125508215203,
+    "std_return": 52.637912028862175,
+    "success_rate": 0.83,
+    "mean_length": 657.93,
+    "rate_landed_on_pad": 0.82,
+    "rate_landed_off_pad": 0.0,
+    "rate_crash": 0.02,
+    "rate_out_of_bounds": 0.0,
+    "rate_timeout": 0.16
+  },
+  "episodes_to_threshold": {
+    "0": 206,
+    "100": 253,
+    "200": 487
+  },
+  "steps_to_threshold": {
+    "0": 53107,
+    "100": 79541,
+    "200": 194289
+  }
+}

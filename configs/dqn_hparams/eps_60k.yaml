@@ -1,0 +1,9 @@
+# Hyperparameter sensitivity H4: slower exploration decay (on DQN-D6).
+# Change vs. DQN-D6: ONLY the epsilon schedule length, 24,000 -> 60,000 steps
+# (epsilon reaches its final 0.1 at 30% of training instead of 12%).
+base: ../dqn_ablations/slow_landing.yaml
+name: dqn6_eps_60k
+
+agent:
+  exploration:
+    decay_steps: 60000

@@ -1,0 +1,25 @@
+{
+  "name": "abl_gamma_095",
+  "seed": 4,
+  "train_episodes": 20000,
+  "train_steps": 8775563,
+  "wall_time_s": 355.1,
+  "final": {
+    "mean_return": -13.404935796541354,
+    "std_return": 136.78645276233513,
+    "success_rate": 0.1,
+    "mean_length": 428.86,
+    "rate_landed_on_pad": 0.04,
+    "rate_landed_off_pad": 0.22,
+    "rate_crash": 0.55,
+    "rate_out_of_bounds": 0.08,
+    "rate_timeout": 0.11
+  },
+  "episodes_to_threshold": {
+    "0": 4000,
+    "100": null,
+    "200": null
+  },
+  "coverage": 0.07419061856995884,
+  "n_states": 248832
+}

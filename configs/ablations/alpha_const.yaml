@@ -1,0 +1,13 @@
+# Ablation A6c: constant learning rate.
+#
+# Change vs. baseline: ONLY the learning-rate schedule.
+#   baseline: alpha = max(0.01, 10 / (10 + N(s,a)))  (decreasing with visits, lecture slide 48)
+#   here:     alpha = 0.1 constant
+# Constant alpha keeps adapting (recent samples weigh more) but never converges exactly.
+base: ../q_learning.yaml
+name: abl_alpha_const
+
+agent:
+  alpha:
+    type: constant
+    value: 0.1

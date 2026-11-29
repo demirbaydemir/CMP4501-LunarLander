@@ -1,0 +1,25 @@
+{
+  "name": "abl_alpha_const",
+  "seed": 1,
+  "train_episodes": 20000,
+  "train_steps": 7717658,
+  "wall_time_s": 310.5,
+  "final": {
+    "mean_return": 32.682376412731834,
+    "std_return": 180.93369618051787,
+    "success_rate": 0.22,
+    "mean_length": 523.71,
+    "rate_landed_on_pad": 0.17,
+    "rate_landed_off_pad": 0.25,
+    "rate_crash": 0.37,
+    "rate_out_of_bounds": 0.05,
+    "rate_timeout": 0.16
+  },
+  "episodes_to_threshold": {
+    "0": 5841,
+    "100": null,
+    "200": null
+  },
+  "coverage": 0.07198832947530864,
+  "n_states": 248832
+}

@@ -1,0 +1,28 @@
+{
+  "name": "dqn_shaping",
+  "seed": 2,
+  "train_episodes": 456,
+  "train_steps": 200428,
+  "wall_time_s": 118.4,
+  "final": {
+    "mean_return": 183.7803115094787,
+    "std_return": 53.22077666056179,
+    "success_rate": 0.25,
+    "mean_length": 813.11,
+    "rate_landed_on_pad": 0.24,
+    "rate_landed_off_pad": 0.0,
+    "rate_crash": 0.03,
+    "rate_out_of_bounds": 0.0,
+    "rate_timeout": 0.73
+  },
+  "episodes_to_threshold": {
+    "0": 150,
+    "100": 186,
+    "200": null
+  },
+  "steps_to_threshold": {
+    "0": 33935,
+    "100": 56279,
+    "200": null
+  }
+}

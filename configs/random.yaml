@@ -1,0 +1,9 @@
+# Random-agent baseline: uniform random actions, no learning.
+name: random
+env:
+  id: LunarLander-v3
+  kwargs: {}
+agent:
+  type: random
+final_eval_episodes: 100
+seeds: [0, 1, 2, 3, 4]

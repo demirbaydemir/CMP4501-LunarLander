@@ -1,0 +1,25 @@
+{
+  "name": "abl_low_far_shaping",
+  "seed": 4,
+  "train_episodes": 20000,
+  "train_steps": 10978933,
+  "wall_time_s": 454.5,
+  "final": {
+    "mean_return": 128.31041388702016,
+    "std_return": 130.41382328351094,
+    "success_rate": 0.34,
+    "mean_length": 600.74,
+    "rate_landed_on_pad": 0.43,
+    "rate_landed_off_pad": 0.27,
+    "rate_crash": 0.11,
+    "rate_out_of_bounds": 0.03,
+    "rate_timeout": 0.16
+  },
+  "episodes_to_threshold": {
+    "0": 4047,
+    "100": 5635,
+    "200": null
+  },
+  "coverage": 0.11711516203703703,
+  "n_states": 248832
+}

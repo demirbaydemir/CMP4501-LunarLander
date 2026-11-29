@@ -1,0 +1,41 @@
+# Tabular Q-learning on LunarLander-v3 (default configuration).
+# Every design choice discussed in the report is a field here and can be changed
+# from the command line, e.g.  --set agent.exploration.decay=0.999
+name: q_learning
+
+env:
+  id: LunarLander-v3
+  kwargs: {}                  # e.g. {gravity: -10.0, enable_wind: false}
+
+reward_shaping:               # used for training only; all reported metrics use the original reward
+  step_penalty: 0.0           # subtracted every step
+  potential: null             # e.g. {weights: {dist: 10, speed: 10, angle: 10}}
+
+agent:
+  type: q_learning
+  gamma: 0.99
+  q_init: 0.0
+  alpha:                      # alpha = max(min, k / (k + N(s,a)))
+    type: visit
+    k: 10
+    min: 0.01
+  exploration:                # eps_k = max(eps_min, eps_start * decay^k)
+    type: exponential
+    eps_start: 1.0
+    eps_min: 0.05
+    decay: 0.9995
+  discretizer:                # x, y, vx, vy, angle, angular velocity (+ 2 leg flags)
+    type: uniform
+    bins: [6, 6, 6, 6, 8, 6]
+    low:  [-1.0, -0.1, -1.5, -1.5, -1.0, -2.0]
+    high: [ 1.0,  1.5,  1.5,  0.5,  1.0,  2.0]
+    include_legs: true
+
+training:
+  episodes: 20000
+  eval_every: 500
+  eval_episodes: 20
+  checkpoints: [0.1, 0.5, 1.0]   # fractions of training at which the agent is saved
+
+final_eval_episodes: 100
+seeds: [0, 1, 2, 3, 4]

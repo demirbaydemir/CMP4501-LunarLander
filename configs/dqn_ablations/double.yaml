@@ -1,0 +1,8 @@
+# DQN ablation D3: Double DQN target (van Hasselt et al., 2016).
+# Change vs. DQN baseline: ONLY the target. The online network picks the next action, the
+# target network evaluates it, which reduces the overestimation caused by the max in the target.
+base: ../dqn.yaml
+name: dqn_double
+
+agent:
+  double: true

@@ -1,0 +1,21 @@
+# Final tabular Q-learning configuration (= ablation A8 in EXPERIMENTS.md).
+#
+# Same as the baseline (configs/q_learning.yaml) except for the bin edges, chosen through the
+# ablations A1, A3, A4, A7, A8. Every variable keeps the baseline's number of bins, so the
+# Q-table has the same size (248,832 states); only the bin placement differs:
+#   x      aligned with the landing pad (±0.2)                         A1
+#   y, vy  finer near the ground and around safe touchdown speed       A3
+#   angle, angular velocity  finer around upright                      A4
+base: q_learning.yaml
+name: q_learning_final
+
+agent:
+  discretizer:
+    type: edges
+    edges:
+      - [-0.6, -0.2, 0.0, 0.2, 0.6]                          # x
+      - [0.05, 0.15, 0.30, 0.60, 1.00]                       # y
+      - [-1.0, -0.5, 0.0, 0.5, 1.0]                          # vx (baseline)
+      - [-1.0, -0.6, -0.4, -0.25, -0.1]                      # vy
+      - [-0.5, -0.25, -0.1, 0.0, 0.1, 0.25, 0.5]             # angle
+      - [-0.8, -0.3, 0.0, 0.3, 0.8]                          # angular velocity

@@ -1,0 +1,8 @@
+# Hyperparameter sensitivity H3: target network refreshed every 1000 steps (on DQN-D6).
+# Change vs. DQN-D6: ONLY target_update_interval, 250 -> 1000. The target stays fixed 4x
+# longer: steadier targets (more stable), but slower to take in what was learned.
+base: ../dqn_ablations/slow_landing.yaml
+name: dqn6_target_1000
+
+agent:
+  target_update_interval: 1000

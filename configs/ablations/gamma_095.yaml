@@ -1,0 +1,9 @@
+# Ablation A6b: lower discount factor.
+#
+# Change vs. baseline: ONLY gamma, 0.99 -> 0.95 (effective horizon about 20 steps).
+# Expected to be worse: the agent barely sees the landing bonus from altitude.
+base: ../q_learning.yaml
+name: abl_gamma_095
+
+agent:
+  gamma: 0.95

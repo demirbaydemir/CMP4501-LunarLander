@@ -1,0 +1,25 @@
+{
+  "name": "abl_angle_bins",
+  "seed": 1,
+  "train_episodes": 20000,
+  "train_steps": 12012586,
+  "wall_time_s": 477.4,
+  "final": {
+    "mean_return": 63.47156464090789,
+    "std_return": 120.62498419528833,
+    "success_rate": 0.06,
+    "mean_length": 689.98,
+    "rate_landed_on_pad": 0.26,
+    "rate_landed_off_pad": 0.27,
+    "rate_crash": 0.18,
+    "rate_out_of_bounds": 0.02,
+    "rate_timeout": 0.27
+  },
+  "episodes_to_threshold": {
+    "0": 3515,
+    "100": 5279,
+    "200": null
+  },
+  "coverage": 0.0870627572016461,
+  "n_states": 248832
+}

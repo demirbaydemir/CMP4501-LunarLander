@@ -1,0 +1,8 @@
+# Hyperparameter sensitivity H1: learning rate 0.0001 (on the candidate final DQN, DQN-D6).
+# Change vs. DQN-D6: ONLY the Adam learning rate, 0.00063 -> 0.0001 (about 6x smaller).
+# Smaller steps are usually more stable but learn more slowly in a fixed budget.
+base: ../dqn_ablations/slow_landing.yaml
+name: dqn6_lr_1e-4
+
+agent:
+  lr: 0.0001

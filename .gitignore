@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# Training outputs. What stays in the repository for every seed: config.yaml, summary.json,
+# eval.csv, final_eval.csv and the trained agent final_agent.npz (scripts/export_models.py).
+# Intermediate checkpoints and the per-episode training logs are large; the learning curves
+# built from them are kept in website/public/data/leaderboard.json.
+results/*/seed_*/checkpoints/
+results/*/seed_*/train.csv
+results/verification.json
+results/verification.md
+
+# Recorded videos (the website keeps its own copies in website/public/media)
+videos/
+
+# Report: kept out of the repository until it is finished.
+# When it is ready, delete the next line and commit report/.
+report/
+
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
+report/*.toc
+report/*.synctex.gz
+report/*.fdb_latexmk
+report/*.fls

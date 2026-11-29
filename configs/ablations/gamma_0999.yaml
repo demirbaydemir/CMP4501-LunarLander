@@ -1,0 +1,11 @@
+# Ablation A6a: higher discount factor.
+#
+# Change vs. baseline: ONLY gamma, 0.99 -> 0.999.
+# Effective horizon 1 / (1 - gamma): about 100 steps (baseline) vs. about 1000 steps.
+# Episodes last about 400 steps, so with gamma = 0.99 the +100 landing bonus is worth only
+# 0.99^400 ≈ 0.02 of its value at the start of the episode.
+base: ../q_learning.yaml
+name: abl_gamma_0999
+
+agent:
+  gamma: 0.999

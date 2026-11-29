@@ -1,0 +1,7 @@
+# Hyperparameter sensitivity H2: learning rate 0.0003 (on DQN-D6).
+# Change vs. DQN-D6: ONLY the Adam learning rate, 0.00063 -> 0.0003 (about half).
+base: ../dqn_ablations/slow_landing.yaml
+name: dqn6_lr_3e-4
+
+agent:
+  lr: 0.0003

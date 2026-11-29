@@ -1,0 +1,13 @@
+name: heuristic_10s
+env:
+  id: LunarLander-v3
+  kwargs: {}
+agent:
+  type: heuristic
+final_eval_episodes: 100
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4

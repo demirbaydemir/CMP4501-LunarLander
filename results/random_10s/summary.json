@@ -1,0 +1,74 @@
+{
+  "name": "random_10s",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "final": {
+    "mean_return": {
+      "mean": -190.79642896649978,
+      "std": 4.686697040390451,
+      "n": 10
+    },
+    "std_return": {
+      "mean": 114.71112292542189,
+      "std": 8.101355648002885,
+      "n": 10
+    },
+    "success_rate": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 10
+    },
+    "mean_length": {
+      "mean": 90.58699999999999,
+      "std": 0.5806384417173934,
+      "n": 10
+    },
+    "rate_landed_on_pad": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 10
+    },
+    "rate_landed_off_pad": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 10
+    },
+    "rate_crash": {
+      "mean": 0.8939999999999999,
+      "std": 0.020591260281974017,
+      "n": 10
+    },
+    "rate_out_of_bounds": {
+      "mean": 0.10600000000000001,
+      "std": 0.020591260281974,
+      "n": 10
+    },
+    "rate_timeout": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 10
+    }
+  },
+  "train_episodes": 0,
+  "train_steps": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 10
+  },
+  "wall_time_s": {
+    "mean": 0.2,
+    "std": 0.0,
+    "n": 10
+  },
+  "episodes_to_threshold": {}
+}

@@ -1,0 +1,19 @@
+{
+  "name": "random_10s",
+  "seed": 9,
+  "train_episodes": 0,
+  "train_steps": 0,
+  "wall_time_s": 0.2,
+  "final": {
+    "mean_return": -194.18786282901564,
+    "std_return": 114.09815155437485,
+    "success_rate": 0.0,
+    "mean_length": 91.29,
+    "rate_landed_on_pad": 0.0,
+    "rate_landed_off_pad": 0.0,
+    "rate_crash": 0.87,
+    "rate_out_of_bounds": 0.13,
+    "rate_timeout": 0.0
+  },
+  "episodes_to_threshold": {}
+}

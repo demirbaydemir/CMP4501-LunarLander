@@ -1,0 +1,94 @@
+name: abl_low_far_shaping
+env:
+  id: LunarLander-v3
+  kwargs: {}
+reward_shaping:
+  step_penalty: 0.0
+  potential:
+    weights:
+      low_far: 100.0
+agent:
+  type: q_learning
+  gamma: 0.99
+  q_init: 0.0
+  alpha:
+    type: visit
+    k: 10
+    min: 0.01
+  exploration:
+    type: exponential
+    eps_start: 1.0
+    eps_min: 0.05
+    decay: 0.9995
+  discretizer:
+    type: edges
+    bins:
+    - 6
+    - 6
+    - 6
+    - 6
+    - 8
+    - 6
+    low:
+    - -1.0
+    - -0.1
+    - -1.5
+    - -1.5
+    - -1.0
+    - -2.0
+    high:
+    - 1.0
+    - 1.5
+    - 1.5
+    - 0.5
+    - 1.0
+    - 2.0
+    include_legs: true
+    edges:
+    - - -0.6
+      - -0.2
+      - 0.0
+      - 0.2
+      - 0.6
+    - - 0.05
+      - 0.15
+      - 0.3
+      - 0.6
+      - 1.0
+    - - -1.0
+      - -0.5
+      - 0.0
+      - 0.5
+      - 1.0
+    - - -1.0
+      - -0.6
+      - -0.4
+      - -0.25
+      - -0.1
+    - - -0.5
+      - -0.25
+      - -0.1
+      - 0.0
+      - 0.1
+      - 0.25
+      - 0.5
+    - - -0.8
+      - -0.3
+      - 0.0
+      - 0.3
+      - 0.8
+training:
+  episodes: 20000
+  eval_every: 500
+  eval_episodes: 20
+  checkpoints:
+  - 0.1
+  - 0.5
+  - 1.0
+final_eval_episodes: 100
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4

@@ -1,0 +1,8 @@
+# DQN ablation D1: no target network.
+# Change vs. DQN baseline: ONLY the target. The regression target uses the online network
+# itself, so the target moves at every update (Mnih et al., 2015, argue this destabilizes training).
+base: ../dqn.yaml
+name: dqn_no_target
+
+agent:
+  target_network: false

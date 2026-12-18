@@ -388,6 +388,21 @@ DQN reaches a training average of 100 after about 100k environment steps, agains
 final tabular agent, and crosses the solved level inside its 200k-step budget, which no tabular
 configuration does on average.
 
+**Learning curves, one panel per method** (as on the website). The same training curves against
+training episodes. Each panel has its own x axis; the y axis is the same in both panels.
+
+<p align="center">
+  <img src="assets/curves_by_method.png" width="900" alt="Learning curves, one panel per method">
+  <br><em>Training return (original reward, while exploring), 100-episode moving average, mean ± std over 10 seeds (shaded).
+  Dashed: greedy evaluation return of the agents that do not learn. A tabular run lasts 20,000 episodes, a DQN run about 400.</em>
+</p>
+
+The tuned bins (A8) are what separates the tabular agent from its baseline, which levels off at
+a training return of about 60; the shaping of A9 changes the curve little but changes how the
+greedy policy lands (Section 6). Both DQN runs climb steadily; the final DQN keeps improving
+until the end of its budget, while the baseline levels off near 130 with a much wider spread
+between seeds.
+
 ### Effect of each design choice (ablations)
 
 Each experiment changes **one thing** relative to its parent and is run with 5 seeds.

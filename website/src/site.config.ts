@@ -9,7 +9,7 @@ export const SITE = {
   affiliation: "Bahçeşehir University, Computer Engineering",
   // Links: set a URL when ready; null shows a greyed-out "soon" button.
   links: {
-    report: null as string | null, // e.g. a full URL, or "report.pdf" placed in website/public/
+    report: "https://github.com/demirbaydemir/CMP4501-LunarLander#readme" as string | null, // the report is the repository README
     code: "https://github.com/demirbaydemir/CMP4501-LunarLander" as string | null,
   },
   // Base URL for links to files in the repository (configs), e.g.

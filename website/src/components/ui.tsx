@@ -42,7 +42,7 @@ const ICONS: Record<string, ReactNode> = {
   board: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 3v18h18" /><path d="M7 15v3M12 10v8M17 6v12" /></svg>,
 };
 export function LinkButtons() {
-  const items: [keyof typeof SITE.links, string][] = [["report", "Report (PDF)"], ["code", "Code"]];
+  const items: [keyof typeof SITE.links, string][] = [["report", "Report"], ["code", "Code"]];
   return (
     <div className="btns">
       {items.map(([k, label]) => SITE.links[k]

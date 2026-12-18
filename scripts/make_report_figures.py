@@ -80,6 +80,34 @@ def curves(E, out: Path):
     plt.close(fig)
 
 
+def curves_by_method(E, out: Path):
+    """Learning curves, one panel per method, as on the website (Results section).
+
+    Training return (original reward, while exploring), 100-episode moving average, mean +- std
+    over 10 seeds, against training episodes. Each panel has its own x axis; the y axis is shared.
+    """
+    cols = [("Tabular Q-learning", [("Q0", "Tabular baseline", "#84b9f3"), ("A8", "Tuned bins", "#257de0"),
+                                    ("A9", "Tabular final", "#0f4a96")]),
+            ("DQN", [("DQN-0", "DQN baseline", "#f9b48f"), ("DQN-H1", "DQN final", "#a84612")])]
+    fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.6), sharey=True, gridspec_kw={"wspace": 0.08})
+    for ax, (title, runs) in zip(axes, cols):
+        for rid, name, color in runs:
+            c = E[rid]["curve"]
+            x, m, sd = map(np.asarray, (c["episode"], c["mean"], c["std"]))
+            ax.fill_between(x, m - sd, m + sd, color=color, alpha=0.18, lw=0)
+            ax.plot(x, m, color=color, lw=1.6, label=f"{rid} · {name}")
+        ax.axhline(E["H"]["metrics"]["mean_return"]["mean"], color="#3b4049", ls="--", lw=0.9, label="Heuristic (eval)")
+        ax.axhline(E["R"]["metrics"]["mean_return"]["mean"], color="#8a8f98", ls="--", lw=0.9, label="Random (eval)")
+        ax.set_title(title, fontweight="bold")
+        ax.set_xlabel("Training episode")
+        ax.set_xlim(0, max(max(E[r]["curve"]["episode"]) for r, _, _ in runs))
+        ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: compact(v)))
+        ax.legend(loc="lower right", frameon=False, fontsize=6.6)
+    axes[0].set_ylabel("Return (100-ep. MA)")
+    save(fig, out, "curves_by_method")
+    plt.close(fig)
+
+
 def outcomes(E, out: Path):
     """How the 100 evaluation episodes end, mean over 10 seeds."""
     ids = [("R", "Random agent"), ("Q0", "Tabular baseline"), ("A8", "Tabular, tuned bins"),
@@ -206,6 +234,7 @@ def main():
     data = json.loads(Path(a.data).read_text())
     E = {e["id"]: e for e in data["experiments"]}
     curves(E, out)
+    curves_by_method(E, out)
     outcomes(E, out)
     ablations(E, out)
     touchdown(data, E, out)

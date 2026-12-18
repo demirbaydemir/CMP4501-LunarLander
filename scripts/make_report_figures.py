@@ -1,9 +1,10 @@
-"""Figures for the LaTeX report, drawn from the same data as the website.
+"""Figures for the report (README), drawn from the same data as the website.
 
 Reads website/public/data/leaderboard.json (built by scripts/build_leaderboard.py, which also
-includes results/analysis/touchdown.json) and writes PDF figures to report/figures/.
+includes results/analysis/touchdown.json) and writes the figures used in the README to assets/.
 
-    python scripts/make_report_figures.py
+    python scripts/make_report_figures.py                  # PNG, for the README
+    python scripts/make_report_figures.py --formats pdf    # PDF, for LaTeX
 """
 from __future__ import annotations
 
@@ -39,6 +40,14 @@ plt.rcParams.update({
 })
 
 
+FORMATS = ["pdf"]
+
+
+def save(fig, out: Path, name: str):
+    for fmt in FORMATS:
+        fig.savefig(out / f"{name}.{fmt}", dpi=200)
+
+
 def compact(v: float) -> str:
     if v >= 1e6:
         return f"{v / 1e6:g}M"
@@ -67,7 +76,7 @@ def curves(E, out: Path):
     ax.set_ylabel("Training return\n(100-episode MA)")
     ax.set_ylim(-210, 275)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.27), ncol=4, frameon=False)
-    fig.savefig(out / "curves.pdf")
+    save(fig, out, "curves")
     plt.close(fig)
 
 
@@ -94,7 +103,7 @@ def outcomes(E, out: Path):
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for _, c in OUT.values()]
     ax.legend(handles, [l for l, _ in OUT.values()], ncol=5, loc="lower center",
               bbox_to_anchor=(0.42, 1.0), frameon=False, handlelength=1, columnspacing=1)
-    fig.savefig(out / "outcomes.pdf")
+    save(fig, out, "outcomes")
     plt.close(fig)
 
 
@@ -149,7 +158,7 @@ def ablations(E, out: Path):
         ax.set_xlabel("Greedy return per seed")
         ax.set_title(title, loc="left", fontweight="bold")
         ax.grid(axis="y", visible=False)
-    fig.savefig(out / "ablations.pdf")
+    save(fig, out, "ablations")
     plt.close(fig)
 
 
@@ -181,15 +190,17 @@ def touchdown(data, E, out: Path):
     h.append(plt.Line2D([], [], marker="o", ls="", mfc="white", mec="black", ms=6))
     fig.legend(h, ["Crash", "Landed on pad", "Landed off pad", "Group mean"], ncol=4, loc="lower center",
                bbox_to_anchor=(0.5, 0.97), frameon=False)
-    fig.savefig(out / "touchdown.pdf")
+    save(fig, out, "touchdown")
     plt.close(fig)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--data", default=str(ROOT / "website" / "public" / "data" / "leaderboard.json"))
-    ap.add_argument("--out", default=str(ROOT / "report" / "figures"))
+    ap.add_argument("--out", default=str(ROOT / "assets"))
+    ap.add_argument("--formats", nargs="+", default=["png"], help="pdf and/or png (default png, for the README)")
     a = ap.parse_args()
+    FORMATS[:] = a.formats
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     data = json.loads(Path(a.data).read_text())

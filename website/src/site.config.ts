@@ -10,9 +10,9 @@ export const SITE = {
   // Links: set a URL when ready; null shows a greyed-out "soon" button.
   links: {
     report: null as string | null, // e.g. a full URL, or "report.pdf" placed in website/public/
-    code: null as string | null, // e.g. "https://github.com/<user>/<repo>"
+    code: "https://github.com/demirbaydemir/CMP4501-LunarLander" as string | null,
   },
   // Base URL for links to files in the repository (configs), e.g.
   // "https://github.com/<user>/<repo>/blob/main/"
-  repoBlob: null as string | null,
+  repoBlob: "https://github.com/demirbaydemir/CMP4501-LunarLander/blob/main/" as string | null,
 };
